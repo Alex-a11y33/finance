@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт личных финансов</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header><h1>💰 Учёт личных финансов</h1></header>
+
+  <main>
+    <section class="cards">
+      <div class="card income"><span>Доходы</span><b id="total-income">0</b></div>
+      <div class="card expense"><span>Расходы</span><b id="total-expense">0</b></div>
+      <div class="card balance"><span>Баланс</span><b id="total-balance">0</b></div>
+    </section>
+
+    <section class="panel">
+      <h2>Фильтры</h2>
+      <form id="filter-form" class="row">
+        <label>С <input type="date" name="date_from"></label>
+        <label>По <input type="date" name="date_to"></label>
+        <label>Тип
+          <select name="type">
+            <option value="">Все</option>
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+          </select>
+        </label>
+        <label>Категория <input type="text" name="category" placeholder="любая"></label>
+        <button type="submit">Применить</button>
+        <button type="button" id="reset-filters">Сбросить</button>
+        <button type="button" id="export-btn">Экспорт CSV</button>
+      </form>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <h2 id="form-title">Новая операция</h2>
+        <form id="transaction-form">
+          <input type="hidden" name="tx_id">
+          <label>Сумма
+            <input type="number" name="amount" step="0.01" min="0.01" required>
+          </label>
+          <label>Дата
+            <input type="date" name="date" required>
+          </label>
+          <label>Тип
+            <select name="type" required>
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <label>Категория
+            <input type="text" name="category" maxlength="50" required>
+          </label>
+          <label>Комментарий
+            <input type="text" name="comment" maxlength="200">
+          </label>
+          <div class="actions">
+            <button type="submit">Сохранить</button>
+            <button type="button" id="cancel-edit" hidden>Отмена</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2 style="margin: 0;">Статистика по категориям</h2>
+          <select id="chart-type" style="padding: 4px 8px;">
+            <option value="expense">Расходы</option>
+            <option value="income">Доходы</option>
+          </select>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Журнал операций</h2>
+      <table id="transactions-table">
+        <thead>
+          <tr>
+            <th>Дата</th><th>Тип</th><th>Категория</th>
+            <th>Сумма</th><th>Комментарий</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
